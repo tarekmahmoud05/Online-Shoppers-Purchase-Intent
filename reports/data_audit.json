@@ -1,0 +1,31 @@
+{
+  "rows": 12330,
+  "columns_including_target": 18,
+  "duplicate_rows": 125,
+  "missing_values_total": 0,
+  "positive_count": 1908,
+  "negative_count": 10422,
+  "positive_rate": 0.15474452554744525,
+  "numeric_features": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType"
+  ],
+  "categorical_features": [
+    "Month",
+    "VisitorType",
+    "Weekend"
+  ],
+  "target": "Revenue"
+}

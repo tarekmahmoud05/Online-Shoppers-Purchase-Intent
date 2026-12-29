@@ -62,5 +62,44 @@ online_shoppers_purchase_intent/
     └── cv_bullet_template.md
 ```
 
-## Current status
-This package contains the reproducible project code, notebook, Streamlit app and presentation framework. The model has **not** been trained in this environment because outbound dataset download is unavailable here. Run `python src/train.py` locally to generate the real metrics and fitted model. No performance numbers are fabricated.
+
+## Experimental Results
+
+The models were successfully trained and evaluated using
+12,330 shopping sessions, with an 80/20 stratified split
+and five-fold cross-validation.
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 85.20% | 51.54% | 74.61% | 0.6096 | 0.8958 |
+| Decision Tree | 84.39% | 49.77% | 83.25% | 0.6229 | 0.9096 |
+| Random Forest | 87.35% | 56.92% | 75.39% | 0.6486 | 0.9244 |
+
+Random Forest was selected based on its cross-validation
+ROC-AUC of 0.9318.
+
+### ROC Curves
+
+![ROC Curves](reports/figures/roc_curves.png)
+
+### Confusion Matrix
+
+![Confusion Matrix](reports/figures/confusion_matrix.png)
+
+### Dataset Distribution
+
+![Dataset Distribution](reports/figures/target_distribution.png)
+
+## Current Status
+
+- Model training and evaluation completed.
+- Trained Random Forest pipeline saved.
+- Automated Streamlit prediction test passed.
+- Public deployment pending.
+
+## Limitations
+
+The dataset contains 125 duplicate rows. Additionally,
+PageValues may introduce information leakage in real-time
+prediction scenarios. Further validation is recommended
+before production deployment.

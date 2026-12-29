@@ -185,8 +185,8 @@ def main():
 
     results = pd.DataFrame(rows)
     results.to_csv(REPORT_DIR/"model_comparison.csv", index=False)
-    valid = results.dropna(subset=["test_roc_auc"])
-    winner = valid.sort_values("test_roc_auc", ascending=False).iloc[0]["model"]
+    valid = results.dropna(subset=["cv_roc_auc"])
+    winner = valid.sort_values("cv_roc_auc", ascending=False).iloc[0]["model"]
     best_model, best_proba, best_pred = fitted[winner]
     joblib.dump(best_model, MODEL_DIR/"purchase_intent_pipeline.joblib")
 
